@@ -114,7 +114,7 @@ class User {
     }
 
     boolean displayAllUserwallet(User u1) {
-        String yellow = "\u001b[93m", cyan = "\u001b[96m", red = "\u001b[31m";
+        String yellow = "\u001b[33m", cyan = "\u001b[36m", red = "\u001b[31m";
         if (wallets.size() == 0) {
             System.out.println(red + "\nNo user wallet exists" + cyan);
             return false;
@@ -176,7 +176,7 @@ class Userwallet {
     }
 
     boolean DisplayAllTransaction() {
-        String red = "\u001b[31m", cyan = "\u001b[96m", yellow = "\u001b[93m";
+        String red = "\u001b[31m", cyan = "\u001b[36m", yellow = "\u001b[33m";
         if (this.transactions.size() == 0) {
             System.out.println(red + "\nNo transactions Available" + cyan);
             return false;
@@ -191,7 +191,7 @@ class Userwallet {
     }
 
     int getBalance() {
-        String  red = "\u001b[31m", yellow = "\u001b[93m", cyan = "\u001b[96m", green = "\u001b[92m";
+        String  red = "\u001b[31m", yellow = "\u001b[33m", cyan = "\u001b[36m", green = "\u001B[32m";
         float total = balance;
         for (Transaction t : transactions) {
             if (t.type.equalsIgnoreCase("income")) {
@@ -333,7 +333,7 @@ class FileManagement {
 }
 
 public class ExpenseTrackerApp {
-    static String red = "\u001B[38;5;159m", yellow = "\u001B[38;5;226m", cyan = "\u001B[94m", green = "\u001b[92m";
+    static String red = "\u001b[31m", yellow = "\u001b[33m", cyan = "\u001b[36m", green = "\u001B[32m";
 
     public static void main(String[] args) {
         System.out.println(yellow + "==============================================");
@@ -727,6 +727,7 @@ public class ExpenseTrackerApp {
                     int members;
                     while(true){
                         try{
+                            userInput.nextLine();
                             System.out.print("Enter number of participants: ");
                             members = userInput.nextInt();
                             userInput.nextLine();
